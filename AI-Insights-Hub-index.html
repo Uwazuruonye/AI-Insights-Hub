@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Insights Hub helps beginners explore artificial intelligence, learn useful tools, and discover data and digital opportunities.">
+  <title>AI Insights Hub | Explore AI. Learn Smarter.</title>
+  <style>
+    :root {
+      --navy: #10142b;
+      --navy-2: #171d3b;
+      --purple: #8065f6;
+      --purple-light: #b6a8ff;
+      --cyan: #55d7e8;
+      --white: #f8f8ff;
+      --muted: #c5c8dc;
+      --card: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: radial-gradient(circle at 80% 5%, #30246c 0, transparent 28%), var(--navy);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16,20,43,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-size: 1.1rem; font-weight: 800; letter-spacing: -.4px; }
+    .brand span { color: var(--cyan); }
+    nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: .9rem; }
+    nav a:hover { color: white; }
+    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: transparent; padding: 8px 11px; border-radius: 10px; }
+    .hero { padding: 82px 0 70px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.06; letter-spacing: -2px; margin: 14px 0 20px; }
+    h1 span { color: var(--purple-light); }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 700; cursor: pointer; transition: transform .2s, opacity .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { background: linear-gradient(110deg, var(--purple), #5b9cff); color: white; }
+    .secondary { border: 1px solid var(--line); color: white; background: transparent; }
+    .hero-art {
+      min-height: 300px; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(128,101,246,.28), rgba(85,215,232,.08));
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .orb { width: 190px; height: 190px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #d8d0ff, #8065f6 48%, #27265f 75%);
+      box-shadow: 0 0 70px rgba(128,101,246,.55); font-size: 5rem; }
+    .float { position: absolute; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16,20,43,.8); color: var(--muted); font-size: .85rem; }
+    .float.one { top: 15%; left: 8%; } .float.two { right: 7%; bottom: 18%; }
+    section { padding: 58px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 5px 0; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 680px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 19px; padding: 23px; }
+    .card .icon { font-size: 1.8rem; }
+    .card h3 { margin: 9px 0 7px; }
+    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .fact-box { border: 1px solid rgba(85,215,232,.3); background: linear-gradient(110deg, rgba(85,215,232,.10), rgba(128,101,246,.16)); border-radius: 22px; padding: 28px; }
+    #factText { font-size: 1.15rem; min-height: 58px; color: #f2f2ff; }
+    .tag { display: inline-block; color: var(--cyan); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .callout { background: linear-gradient(110deg, #493c9c, #244c78); border-radius: 24px; padding: 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .callout h2 { margin: 0 0 5px; } .callout p { margin: 0; color: #e1e5ff; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .9rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 55px; }
+      .hero-art { min-height: 245px; }
+      .grid { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-block; }
+      nav { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 4%; background: #151a36; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      nav.open { display: flex; }
+      .callout { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">AI <span>Insights</span> Hub</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰ Menu</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#facts">AI Facts</a><a href="#learning">Learn AI</a><a href="#tools">AI Tools</a>
+        <a href="#data">Data Analysis</a><a href="#opportunities">Opportunities</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Your beginner-friendly AI learning space</div>
+        <h1>Explore AI.<br><span>Learn smarter.</span><br>Grow with confidence.</h1>
+        <p>Discover practical artificial intelligence knowledge, useful digital tools and data skills that can help you learn, create and solve real-world problems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#learning">Start exploring</a>
+          <a class="btn secondary" href="#facts">Discover an AI fact</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="AI-inspired illustration">
+        <span class="float one">Ideas → Insights</span>
+        <div class="orb">✦</div>
+        <span class="float two">Learn • Create • Analyze</span>
+      </div>
+    </div>
+
+    <section id="facts">
+      <div class="container">
+        <div class="section-head"><span class="tag">Did you know?</span><h2>AI fact of the moment</h2><p>Tap the button to discover a new fact about artificial intelligence.</p></div>
+        <div class="fact-box">
+          <div id="factText" aria-live="polite">AI is used in many everyday services, from recommending videos to helping people navigate unfamiliar places.</div>
+          <button class="btn primary" id="factBtn">Show another AI fact ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="container">
+        <div class="section-head"><span class="tag">Build your knowledge</span><h2>Learn AI, one step at a time</h2><p>Start with the basics and gradually develop skills you can use in everyday life, school and work.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">🧠</div><h3>AI Foundations</h3><p>Understand what artificial intelligence is, how it is used and why human judgement still matters.</p></article>
+          <article class="card"><div class="icon">✍️</div><h3>AI Prompting</h3><p>Learn to give AI clear instructions, useful context and specific goals to get better results.</p></article>
+          <article class="card"><div class="icon">🛡️</div><h3>Responsible AI</h3><p>Check information, protect personal data and think critically about AI-generated content.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-head"><span class="tag">Explore useful technology</span><h2>AI tools to know</h2><p>Different tools can support different tasks. Always review their output before relying on it.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">💬</div><h3>ChatGPT</h3><p>Explore ideas, learn concepts, draft content and work through questions.</p></article>
+          <article class="card"><div class="icon">✨</div><h3>Microsoft Copilot</h3><p>Get help brainstorming, summarizing information and working with documents.</p></article>
+          <article class="card"><div class="icon">🎨</div><h3>Canva AI</h3><p>Experiment with visual designs and creative content for presentations and social media.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container">
+        <div class="section-head"><span class="tag">Turn information into insight</span><h2>AI and data analysis</h2><p>Data analysis helps us understand what is happening and make better-informed decisions.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">📊</div><h3>Microsoft Excel</h3><p>Organize data, use formulas, clean information and summarize results.</p></article>
+          <article class="card"><div class="icon">📈</div><h3>Power BI</h3><p>Build visual reports and dashboards that make patterns easier to understand.</p></article>
+          <article class="card"><div class="icon">🔎</div><h3>Find useful patterns</h3><p>Use AI as a support tool to explore trends, ask questions and generate ideas for analysis.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="opportunities">
+      <div class="container">
+        <div class="section-head"><span class="tag">Keep growing</span><h2>AI skills and opportunities</h2><p>Build practical skills, create examples of your work and keep learning as technology changes.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">🎙️</div><h3>Voice and audio tasks</h3><p>Some projects involve recording speech, reviewing audio or labeling spoken content.</p></article>
+          <article class="card"><div class="icon">🏷️</div><h3>Data annotation</h3><p>Some AI projects need people to label or review text, images and other data carefully.</p></article>
+          <article class="card"><div class="icon">💻</div><h3>Build a portfolio</h3><p>Showcase practice projects, clear explanations and the skills you are developing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="callout">
+          <div><span class="tag">Digital learning resources</span><h2>Learn, practise and create</h2><p>AI prompts and beginner-friendly e-books are planned resources for this hub.</p></div>
+          <a class="btn secondary" href="mailto:hello@aiinsightshub.example?subject=AI%20Insights%20Hub%20resources">Ask about resources</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> AI Insights Hub</span><span>Explore AI. Learn smarter. Discover opportunities.</span></div></footer>
+
+  <script>
+    const facts = [
+      "AI is used in many everyday services, from recommending videos to helping people navigate unfamiliar places.",
+      "AI systems learn patterns from data; the quality and suitability of that data matter.",
+      "A clear prompt often includes a goal, context, audience and the format you want.",
+      "AI can make mistakes, so important information should be checked against reliable sources.",
+      "People use AI tools to support tasks such as translation, accessibility, research and creative work.",
+      "Protect private and confidential information when using online AI tools."
+    ];
+    const factText = document.getElementById("factText");
+    document.getElementById("factBtn").addEventListener("click", () => {
+      let next = facts[Math.floor(Math.random() * facts.length)];
+      if (facts.length > 1 && next === factText.textContent) {
+        next = facts[(facts.indexOf(next) + 1) % facts.length];
+      }
+      factText.textContent = next;
+    });
+    const menuBtn = document.getElementById("menuBtn");
+    const nav = document.getElementById("mainNav");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
